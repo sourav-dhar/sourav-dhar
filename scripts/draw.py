@@ -88,7 +88,7 @@ ERA = [("Data pipeline", "Fixed the stage that blocked the first corpus run"), (
        ("Release gate", "The check every quantized model must pass")]
 CAREER = [("2026 to now", "ERA V5 and Dahara Labs", "Training data, quantization, reinforcement learning and serving for open models."),
           ("2024 to 2026", "TerraPay", "Support agents that automated 60% of tickets, search for 8 departments, and fraud ranking with 35% fewer false positives."),
-          ("2015 to 2023", "India Post and its Payments Bank", "Credit scorecards and customer targeting models."),
+          ("2015 to 2024", "India Post and its Payments Bank", "Credit scorecards and customer targeting models."),
           ("Studied", "NIT Agartala, then UT Austin", "Mechanical engineering, then a postgraduate program in AI and ML.")]
 NOTES = [("A dense model beat all seven of my mixture-of-experts conversions.", "moe-lab"),
          ("Rebuilding activations saved 24% of peak memory and cost 19% of the speed.", "Run it backwards"),
