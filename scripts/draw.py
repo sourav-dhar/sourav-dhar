@@ -83,6 +83,11 @@ CODE_PHONE = '''class SouravDhar(nn.Module):
       idea = expert(idea)
     # publish what failed too
     return measure(idea)'''
+MODEL = [("Data", "English, code and Indian languages"), ("Tokenizer", "Built on the Brahmic tokenizer, for nine Indian scripts"),
+         ("Kronecker embeddings", "Each token's vector comes from its own bytes"), ("20 layers", "Three Gated DeltaNet, one sparse attention, five times over"),
+         ("KAS head", "Scores the next token from its bytes")]
+IDEAS = [("mHC", "Four streams run through the layers, mixed for every token."), ("DroPE", "Switches the position signal off late in training. Not run yet."),
+         ("Growth", "1.1B, 10.8B, 26.7B, then 99B. Each stage starts from the last.")]
 ERA = [("Data pipeline", "Fixed the stage that blocked the first corpus run"), ("Data mixture", "22 small experiments to choose the mix"),
        ("Quantization", "25% lower KL divergence, experts-only 4-bit"), ("KV cache", "1.94× the capacity with FP8 in vLLM"),
        ("Release gate", "The check every quantized model must pass")]
@@ -373,9 +378,76 @@ def about(n, m):
                  "Experts: data, mixture of experts, GRPO, quantization, serving. Beside it, my portrait forms out of random dots.", b, WAVE_CSS + css)
 
 
+def model(n, m):
+    """The ERA V5 model, from text to next token. The design is the teams' work; era() shows mine."""
+    b, y = head(m, "The model we are building", "In ERA V5, 12 teams are building the successor to LightningLM in the open. The main training run is still ahead.")
+    title = ("The model being built in ERA V5, the successor to LightningLM. Planned at about 99B parameters. " + " ".join(f"{k}: {v}." for k, v in MODEL)
+             + " 384 experts, eight for each token. " + " ".join(f"{k}: {v}" for k, v in IDEAS))
+    dark = "#2B4256"
+
+    def box(x, y, w, h, c, extra=""):
+        return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="2" fill="{c}"{extra}/>'
+
+    def glyph(i, x, y):  # each about 120 tall
+        if i == 0:
+            return "".join(box(x + (k * 23) % 31, y + k * 17, 60 + (k * 37) % 50, 7, PALE if k % 3 else MINT) for k in range(7))
+        if i == 1:
+            return "".join(box(x + a, y + 8 + q * 30, w, 20, LILAC if (q + j) % 3 == 0 else MINT) for q, row in enumerate(
+                (((0, 44), (50, 24), (80, 44)), ((0, 22), (28, 60), (94, 30)), ((0, 52), (58, 38), (102, 22)), ((0, 30), (36, 34), (76, 48)))) for j, (a, w) in enumerate(row))
+        if i in (2, 4):
+            return "".join(box(x + c * 11, y + 6 + q * 14, 9, 11, MINT if (c * 7 + q * 5 + i * 3 + c * q) % 6 == 0 else dark) for q in range(8) for c in range(14 if i == 2 else 9))
+        bars = "".join(box(x + k * 13, y, 9, 120, LILAC if k % 4 == 3 else MINT, f' class="ly" style="animation-delay:{k * .16:.2f}s"') for k in range(20))
+        return bars + "".join(f'<path d="M{x - 5} {y + 24 + k * 24}H{x + 261}" stroke="{PAPER}" stroke-width="1.8"/>' for k in range(4))
+
+    def experts(x, y, cols, step):
+        dots, lit = "", ""
+        for k in range(384):
+            dots += f'<circle cx="{x + (k % cols) * step:.1f}" cy="{y + k // cols * step:.1f}" r="3.2"/>'
+        for s in range(4):  # four picks of eight, one after another
+            picks = [(s * 97 + j * 47 + j * j * 5) % 384 for j in range(8)]
+            lit += f'<g class="ex{"" if s else " first"}" style="animation-delay:{s * 1.5:g}s" fill="{MINT}">' + "".join(
+                f'<circle cx="{x + (k % cols) * step:.1f}" cy="{y + k // cols * step:.1f}" r="4.6"/>' for k in picks) + "</g>"
+        return f'<g fill="{dark}">{dots}</g>{lit}'
+
+    css = (WAVE_CSS + ".ly{animation:ly 5s linear infinite}@keyframes ly{0%,16%,100%{opacity:1}6%{opacity:.35}}"
+           ".ex{opacity:0;animation:ex 6s linear infinite backwards}.first{opacity:1}@keyframes ex{0%{opacity:0}2%,23%{opacity:1}25%,100%{opacity:0}}")
+    if m:
+        p, yy = "", y + 44
+        for i, (k, v) in enumerate(MODEL):
+            if i == 3:
+                p += T(36, yy + 6, k, 26, "display", PAPER)
+                t, y2 = para(36, yy + 38, v, 20, 528, 27, "sans", PALE)
+                p += t + f'<g transform="translate(46 {y2 + 24}) scale(1.94 1)">{glyph(3, 0, 0)}</g>'
+                p += T(36, y2 + 190, "384 experts, eight for each token", 26, "display", PAPER) + experts(42, y2 + 218, 32, 16.6)
+                yy = y2 + 218 + 12 * 16.6 + 44
+            else:
+                p += glyph(i, 36, yy - 12) + T(214, yy + 14, k, 26, "display", PAPER)
+                p += para(214, yy + 46, v, 20, 350, 27, "sans", PALE)[0]
+                yy += 162
+        p += f'<path d="M36 {yy - 28}H564" stroke="{SOFT}"/>'
+        yy += 16
+        for k, v in IDEAS:
+            t, y2 = para(36, yy + 32, v, 20, 528, 27, "sans", PALE)
+            p += T(36, yy, k, 24, "sansb", MINT) + t
+            yy = y2 + 52
+        return sheet(SLIM, yy + 4, title, b + f'<rect y="{y}" width="600" height="{yy - y - 22:g}" fill="{INK}"/>' + p, css)
+    xs, rooms = (104, 288, 482, 706, 1000), (158, 172, 200, 260, 122)
+    p = ""
+    for i, (k, v) in enumerate(MODEL):
+        p += glyph(i, xs[i], 232)
+        kk = wrap(k, 20, rooms[i], "sansb")
+        p += "".join(T(xs[i], 390 + j * 24, t, 20, "sansb", PAPER) for j, t in enumerate(kk))
+        p += para(xs[i], 390 + len(kk) * 24 + 2, v, 18, rooms[i], 24, "sans", PALE)[0]
+    p += f'<path d="M104 536H1096" stroke="{SOFT}"/>' + T(104, 580, "384 experts, eight for each token", 26, "display", PAPER) + T(1096, 580, "planned size, about 99B parameters", 18, "sans", PALE, "end")
+    p += experts(108, 610, 64, 15.6) + f'<path d="M104 716H1096" stroke="{SOFT}"/>'
+    for i, (k, v) in enumerate(IDEAS):
+        p += T(104 + i * 344, 758, k, 20, "sansb", MINT) + para(104 + i * 344, 786, v, 18, 304, 24, "sans", PALE)[0]
+    return sheet(WIDE, 880, title, b + f'<rect x="64" y="190" width="1072" height="654" fill="{INK}"/>' + p, css)
+
+
 def era(n, m):
-    b, y = head(m, "Building a foundation model", "ERA V5 is a mixture-of-experts model. The main training run is still ahead; this is my part so far.")
-    title = f'Building a foundation model. {n["lab"]} merged pull requests in ERA V5. ' + ". ".join(f"{k}: {v}" for k, v in ERA) + "."
+    b, y = head(m, "My part of it", "What I have built, fixed and measured in ERA V5 so far.")
+    title = f'My part of it. {n["lab"]} merged pull requests in ERA V5. ' + ". ".join(f"{k}: {v}" for k, v in ERA) + "."
     if m:
         p = T(36, y + 140, n["lab"], 140, "display", PAPER) + T(36, y + 196, "merged pull requests", 30, "display", PAPER)
         p += T(36, y + 238, "ERA V5, The School of AI. 12 teams, in the open.", 20, "sans", PALE) + f'<path d="M36 {y + 278}H564" stroke="{SOFT}"/>'
@@ -684,7 +756,7 @@ def button(label, solid):
     return sheet(w, 48, label, b).replace(f'<rect width="{w}" height="48" fill="{PAPER}"/>', "", 1)
 
 
-FULL = {"hero": hero, "about": about, "era": era, "sglang": sglang, "stack": stack, "skyline": skyline, "snake": snake, "career": career, "note": note, "footer": footer,
+FULL = {"hero": hero, "about": about, "model": model, "era": era, "sglang": sglang, "stack": stack, "skyline": skyline, "snake": snake, "career": career, "note": note, "footer": footer,
         "h-built": band("Things I have built", "Open source. Click any one to open it."),
         "h-live": band("Experiments you can play with", "Each one is a live page about a real training run or a real system."),
         "h-how": band("How they work", "Two of the projects, in motion."),
