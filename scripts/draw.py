@@ -261,7 +261,7 @@ def hero(n, m):
     step = 3.8
     loop, win, lx = step * len(SAYS), 100 / len(SAYS), 27 if m else 47
     up = 14 if m else 0
-    b = (T(lx - 2, 92 - up, "Sourav Dhar", 62, "display") + T(lx, 130 - up, "LLM engineer", 25, "sansb", TEAL)
+    b = (T(lx - 1, 88 - up, "What I work on", 50, "display") + T(lx, 130 - up, "LLM engineer", 25, "sansb", TEAL)
          + T(lx, 170 - up, "Pretraining, post-training and RL,", 17, "sans", SOFT) + T(lx, 194 - up, "quantization and inference.", 17, "sans", SOFT)
          + T(lx, 228 - up, "Co-founder of Dahara Labs, Bangalore", 15, "sans", SOFT))
     b += f'<g transform="translate({-412 if m else 0} {214 if m else 0})">'
@@ -293,8 +293,7 @@ def hero(n, m):
     b += (f'<circle cx="{rx}" cy="{ry}" r="22" fill="{PAPER}" stroke="{VIOLET}" stroke-width="2"/>'
           f'<path d="M{rx - 9} {ry}H{rx - 1}L{rx + 8} {ry - 8}M{rx - 1} {ry}L{rx + 8} {ry + 8}" stroke="{VIOLET}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
           + T(rx, ry + 42, "router", 14, "sans", SOFT, "middle") + "</g>")
-    size, x0, y0 = (19, lx, 505) if m else (24, lx + 98, 302)
-    b += T(lx, 478 if m else y0, "I work on", 17 if m else 21, "sans", SOFT)
+    size, x0, y0 = (19, lx, 492) if m else (26, lx, 304)
     if not m:
         b += f'<path d="M47 264H833" stroke="{RULE}"/>'
     css = (f".on{{opacity:0;animation:on {loop:g}s linear infinite backwards}}.first{{opacity:1}}@keyframes on{{0%{{opacity:0}}.3%{{opacity:1}}"
