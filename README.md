@@ -1,3 +1,5 @@
+<p><a href="https://sourav-dhar.github.io"><picture><source media="(max-width: 1011px) and (prefers-reduced-motion: reduce)" srcset="art/india-phone-still.webp"><source media="(max-width: 1011px)" srcset="art/india-phone.webp"><source media="(prefers-reduced-motion: reduce)" srcset="art/india-wide-still.webp"><img src="art/india-wide.webp" width="100%" align="top" alt="Sourav Dhar. I build language models, from the data to the serving. A map of India forms out of dust, state by state, from letters in its own scripts. Watch the film on the portfolio."></picture></a></p>
+
 <p><a href="https://github.com/daharalabs"><picture><source media="(max-width: 1011px)" srcset="art/hero-phone.svg"><img src="art/hero.svg" width="100%" align="top" alt="Sourav Dhar, LLM engineer: pretraining, post-training and RL, quantization and inference. Co-founder of Dahara Labs, Bangalore."></picture></a></p>
 
 <p align="center">
