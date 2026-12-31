@@ -31,11 +31,11 @@ CELLS = ["#DCE3D8", "#B4D2CB", "#7FB3AA", "#468680", "#1F5450"]
 
 # ---------- words ----------
 PROJECTS = [
-    ("Avikala", ORG + "/avikala", "Reads PDFs and scans on your own computer, and says what it could not read.", [("5", "ways to run it")]),
+    ("Avikala", ORG + "/avikala", "Reads PDFs and scans on your own computer, and says what it could not read.", [("6", "ways to run it")]),
     ("moe-lab", ORG + "/moe-lab", "Turns a dense model into a mixture of experts, then checks whether that was worth it.", [("7", "conversions tried"), ("0", "beat the dense one")]),
     ("Bharat Data Atlas", ORG + "/bharat-data-atlas", "A measured data recipe and tokenizer for Indian-language models.", [("1.66", "tokens per word"), ("2.60", "for Gemma 4")]),
     ("Attention Variants Lab", ORG + "/attention-variants-lab", "Attention from 2017 to today, written from scratch in PyTorch and tested.", [("21", "token mixers"), ("11", "positional schemes")]),
-    ("nanoserve", ORG + "/nanoserve", "A small LLM engine: paged KV cache, continuous batching, token streaming.", [("2", "model families served")]),
+    ("nanoserve", ORG + "/nanoserve", "A small LLM engine: paged KV cache, continuous batching, a Triton decode kernel.", [("2", "model families served")]),
     ("LedgerLens MCP", USER + "/ledgerlens-mcp", "A fintech MCP server on AWS, with synthetic banking data and OAuth 2.1.", [("72", "bank procedures searched")]),
 ]
 NEWS = 5  # the first five projects each get a "newest change" row
