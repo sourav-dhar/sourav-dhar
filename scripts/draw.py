@@ -90,7 +90,8 @@ IDEAS = [("mHC", "Four streams run through the layers, mixed for every token."),
          ("Growth", "1.1B, 10.8B, 26.7B, then 99B. Each stage starts from the last.")]
 ERA = [("Data pipeline", "Turned 1.44M documents into 1.13B tokens"), ("Data mixture", "22 small experiments to choose the mix"),
        ("Quantization", "25% lower KL divergence, experts-only 4-bit"), ("KV cache", "1.94× the capacity with FP8 in vLLM"),
-       ("Fine-tuning", "38% less memory for LoRA on Qwen3-8B")]
+       ("Fine-tuning", "38% less memory for LoRA on Qwen3-8B"),
+       ("Inference", "2.34× faster with speculative decoding")]
 CAREER = [("2026 to now", "ERA V5 and Dahara AI Labs", "Training data, quantization, reinforcement learning and serving for open models."),
           ("2024 to 2026", "TerraPay", "Support agents that automated 60% of tickets, search for 8 departments, and fraud ranking with 35% fewer false positives."),
           ("2015 to 2024", "India Post and its Payments Bank", "Credit scorecards and customer targeting models."),
@@ -100,7 +101,8 @@ NOTES = [("A dense model beat all seven of my mixture-of-experts conversions.", 
          ("FP8 did nothing for narrow experts. At DeepSeek-V3 width it was up to 1.32× faster.", "ERA V5, #1015"),
          ("A standard English web filter keeps 86% of English pages and under 9% of Indic ones.", "Bharat Data Atlas"),
          ("Deletion Tuning on Qwen3-8B went from out of memory to 62 GB on one A100.", "ERA V5, post-training"),
-         ("Keeping only the experts at 4-bit cut KL divergence by a quarter.", "ERA V5, #963")]
+         ("Keeping only the experts at 4-bit cut KL divergence by a quarter.", "ERA V5, #963"),
+         ("Speculative decoding made Llama-3.1-8B generate 2.34× faster.", "ERA V5, #934")]
 STACK = [("Train", ["python:Python", "pytorch:PyTorch", "huggingface:Hugging Face", "jupyter:Jupyter", "kaggle:Kaggle", "modal:Modal"]),
          ("Serve", ["vllm:vLLM", ":SGLang", "fastapi:FastAPI", "docker:Docker", "kubernetes:Kubernetes", "redis:Redis"]),
          ("Build", ["langchain:LangChain", "langgraph:LangGraph", "postgresql:PostgreSQL", "neo4j:Neo4j", "amazonwebservices:AWS", "githubactions:Actions"])]
@@ -459,7 +461,7 @@ def era(n, m):
     b += f'<rect x="64" y="190" width="1072" height="372" fill="{INK}"/>' + T(112, 336, n["lab"], 150, "display", PAPER) + T(112, 394, "merged pull requests", 29, "display", PAPER)
     b += T(112, 446, "ERA V5, The School of AI", 19, "sans", PALE) + T(112, 474, "12 teams, built in the open", 19, "sans", PALE) + f'<path d="M462 232V520" stroke="{SOFT}"/>'
     for i, (k, v) in enumerate(ERA):
-        yy = 262 + i * 57
+        yy = 250 + i * 53
         b += (f'<circle class="pu" style="animation-delay:{i * .48:.2f}s" cx="500" cy="{yy - 6}" r="4.5" fill="{MINT}"/>'
               + T(520, yy, k, 20, "sansb", PAPER) + T(672, yy, v, 20, "sans", PALE))
     return sheet(WIDE, 600, title, b, WAVE_CSS + PULSE)
