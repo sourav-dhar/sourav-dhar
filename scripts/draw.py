@@ -382,7 +382,7 @@ def about(n, m):
 
 def model(n, m):
     """The ERA V5 model, from text to next token. The design is the teams' work; era() shows mine."""
-    b, y = head(m, "The model we are building", "In ERA V5, 12 teams are building the successor to LightningLM in the open. The main training run is still ahead.")
+    b, y = head(m, "The model we are building", "In ERA V5, 12 teams are building LightningLM's successor. Under way now: a corpus planned at 10 trillion tokens.")
     title = ("The model being built in ERA V5, the successor to LightningLM. Planned at about 99B parameters. " + " ".join(f"{k}: {v}." for k, v in MODEL)
              + " 384 experts, eight for each token. " + " ".join(f"{k}: {v}" for k, v in IDEAS))
     dark = "#2B4256"
