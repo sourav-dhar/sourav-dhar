@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 A, OUT = HERE / "assets", HERE.parent / "art"
-USER, ORG = "sourav-dhar", "daharalabs"
+USER, ORG = "sourav-dhar", "dahara-ai-labs"
 LAB, SGL = "theschoolofai/era-v5-lab", ("sgl-project", "sglang", 53755)
 WIDE, SLIM = 1200, 600
 
@@ -52,7 +52,7 @@ CODE = '''class SouravDhar(nn.Module):
 
     def __init__(self):
         super().__init__()
-        self.lab = "Dahara Labs, co-founder"
+        self.lab = "Dahara AI Labs, co-founder"
         self.building = "ERA V5, a mixture of experts"
         self.before = ["TerraPay", "India Post"]
         self.experts = nn.ModuleList([
@@ -69,7 +69,7 @@ CODE_PHONE = '''class SouravDhar(nn.Module):
 
   def __init__(self):
     super().__init__()
-    self.lab = "Dahara Labs, co-founder"
+    self.lab = "Dahara AI Labs, co-founder"
     self.building = "ERA V5"
     self.before = ["TerraPay",
                    "India Post"]
@@ -91,7 +91,7 @@ IDEAS = [("mHC", "Four streams run through the layers, mixed for every token."),
 ERA = [("Data pipeline", "Turned 1.44M documents into 1.13B tokens"), ("Data mixture", "22 small experiments to choose the mix"),
        ("Quantization", "25% lower KL divergence, experts-only 4-bit"), ("KV cache", "1.94× the capacity with FP8 in vLLM"),
        ("Fine-tuning", "38% less memory for LoRA on Qwen3-8B")]
-CAREER = [("2026 to now", "ERA V5 and Dahara Labs", "Training data, quantization, reinforcement learning and serving for open models."),
+CAREER = [("2026 to now", "ERA V5 and Dahara AI Labs", "Training data, quantization, reinforcement learning and serving for open models."),
           ("2024 to 2026", "TerraPay", "Support agents that automated 60% of tickets, search for 8 departments, and fraud ranking with 35% fewer false positives."),
           ("2015 to 2024", "India Post and its Payments Bank", "Credit scorecards and customer targeting models."),
           ("Studied", "NIT Agartala, then UT Austin", "Mechanical engineering, then a postgraduate program in AI and ML.")]
@@ -268,7 +268,7 @@ def hero(n, m):
     up = 14 if m else 0
     b = (T(lx - 1, 88 - up, "What I work on", 50, "display") + T(lx, 130 - up, "LLM engineer", 25, "sansb", TEAL)
          + T(lx, 170 - up, "Pretraining data, fine-tuning and RL,", 17, "sans", SOFT) + T(lx, 194 - up, "quantization and inference.", 17, "sans", SOFT)
-         + T(lx, 228 - up, "Co-founder of Dahara Labs, Bangalore", 15, "sans", SOFT))
+         + T(lx, 228 - up, "Co-founder of Dahara AI Labs, Bangalore", 15, "sans", SOFT))
     b += f'<g transform="translate({-412 if m else 0} {214 if m else 0})">'
     rx, ry, cw, ch = 494, 128, 128, 38
     pos = [(576 + (i % 2) * 140, 32 + (i // 2) * 52) for i in range(8)]
@@ -374,7 +374,7 @@ def about(n, m):
     each = 100 / len(body)
     css += (f".ln{{animation:ln {len(body) * .9:.1f}s step-end infinite}}@keyframes ln{{"
             + "".join(f"{k * each:.2f}%{{transform:translateY({i * lead:.1f}px)}}" for k, i in enumerate(body)) + "}.mono,.monob{white-space:pre}")
-    return sheet(SLIM if m else WIDE, y + h + (0 if m else 34), "Who I am, written as a Python class: LLM engineer in Bangalore, co-founder of Dahara Labs, building ERA V5. Before: TerraPay and India Post. "
+    return sheet(SLIM if m else WIDE, y + h + (0 if m else 34), "Who I am, written as a Python class: LLM engineer in Bangalore, co-founder of Dahara AI Labs, building ERA V5. Before: TerraPay and India Post. "
                  "Experts: data, mixture of experts, GRPO, quantization, serving. Beside it, my portrait forms out of random dots.", b, WAVE_CSS + css)
 
 
@@ -775,7 +775,7 @@ def main():
             if name in HALF:  # natural size does the layout: 423 px fits two in a row, 1200 px fills the row
                 s = re.sub(r'width="600" height="([\d.]+)"', lambda g: 'width="%g" height="%g"' % ((1200, float(g[1]) * 2) if m else (423, float(g[1]) * .705)), s, count=1)
             (OUT / f"{name}{'-phone' if m else ''}.svg").write_text(s)
-    for i, label in enumerate(("Portfolio", "Dahara Labs", "LinkedIn", "Email", "Resume")):
+    for i, label in enumerate(("Portfolio", "Dahara AI Labs", "LinkedIn", "Email", "Resume")):
         (OUT / f"btn-{label.lower().replace(' ', '-')}.svg").write_text(button(label, i == 0))
     files = list(OUT.glob("*.svg"))
     print(len(files), "graphics,", sum(f.stat().st_size for f in files) // 1024, "KB")
