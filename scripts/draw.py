@@ -56,7 +56,7 @@ CODE = '''class SouravDhar(nn.Module):
         self.building = "ERA V5, a mixture of experts"
         self.before = ["TerraPay", "India Post"]
         self.experts = nn.ModuleList([
-            Data(), MoE(), GRPO(),
+            Data(), MoE(), FineTuning(),
             Quantization(), Serving(),
         ])
 
@@ -74,7 +74,7 @@ CODE_PHONE = '''class SouravDhar(nn.Module):
     self.before = ["TerraPay",
                    "India Post"]
     self.experts = nn.ModuleList([
-      Data(), MoE(), GRPO(),
+      Data(), MoE(), FineTuning(),
       Quantization(), Serving(),
     ])
 
@@ -88,18 +88,18 @@ MODEL = [("Data", "English, code and Indian languages"), ("Tokenizer", "Built on
          ("KAS head", "Scores the next token from its bytes")]
 IDEAS = [("mHC", "Four streams run through the layers, mixed for every token."), ("DroPE", "Switches the position signal off late in training. Not run yet."),
          ("Growth", "1.1B, 10.8B, 26.7B, then 99B. Each stage starts from the last.")]
-ERA = [("Data pipeline", "Fixed the stage that blocked the first corpus run"), ("Data mixture", "22 small experiments to choose the mix"),
+ERA = [("Data pipeline", "Turned 1.44M documents into 1.13B tokens"), ("Data mixture", "22 small experiments to choose the mix"),
        ("Quantization", "25% lower KL divergence, experts-only 4-bit"), ("KV cache", "1.94× the capacity with FP8 in vLLM"),
-       ("Release gate", "The check every quantized model must pass")]
+       ("Fine-tuning", "38% less memory for LoRA on Qwen3-8B")]
 CAREER = [("2026 to now", "ERA V5 and Dahara Labs", "Training data, quantization, reinforcement learning and serving for open models."),
           ("2024 to 2026", "TerraPay", "Support agents that automated 60% of tickets, search for 8 departments, and fraud ranking with 35% fewer false positives."),
           ("2015 to 2024", "India Post and its Payments Bank", "Credit scorecards and customer targeting models."),
           ("Studied", "NIT Agartala, then UT Austin", "Mechanical engineering, then a postgraduate program in AI and ML.")]
 NOTES = [("A dense model beat all seven of my mixture-of-experts conversions.", "moe-lab"),
-         ("Rebuilding activations saved 24% of peak memory and cost 19% of the speed.", "Run it backwards"),
+         ("Reversible training matched standard loss with 23% less memory, at 0.79× speed.", "Run it backwards"),
          ("FP8 did nothing for narrow experts. At DeepSeek-V3 width it was up to 1.32× faster.", "ERA V5, #1015"),
          ("A standard English web filter keeps 86% of English pages and under 9% of Indic ones.", "Bharat Data Atlas"),
-         ("In one released pruning mask, 18 of 6,144 expert matrices held half of all the deletions.", "ERA V5, post-training"),
+         ("Deletion Tuning on Qwen3-8B went from out of memory to 62 GB on one A100.", "ERA V5, post-training"),
          ("Keeping only the experts at 4-bit cut KL divergence by a quarter.", "ERA V5, #963")]
 STACK = [("Train", ["python:Python", "pytorch:PyTorch", "huggingface:Hugging Face", "jupyter:Jupyter", "kaggle:Kaggle", "modal:Modal"]),
          ("Serve", ["vllm:vLLM", ":SGLang", "fastapi:FastAPI", "docker:Docker", "kubernetes:Kubernetes", "redis:Redis"]),
@@ -267,7 +267,7 @@ def hero(n, m):
     loop, win, lx = step * len(SAYS), 100 / len(SAYS), 27 if m else 47
     up = 14 if m else 0
     b = (T(lx - 1, 88 - up, "What I work on", 50, "display") + T(lx, 130 - up, "LLM engineer", 25, "sansb", TEAL)
-         + T(lx, 170 - up, "Pretraining, post-training and RL,", 17, "sans", SOFT) + T(lx, 194 - up, "quantization and inference.", 17, "sans", SOFT)
+         + T(lx, 170 - up, "Pretraining data, fine-tuning and RL,", 17, "sans", SOFT) + T(lx, 194 - up, "quantization and inference.", 17, "sans", SOFT)
          + T(lx, 228 - up, "Co-founder of Dahara Labs, Bangalore", 15, "sans", SOFT))
     b += f'<g transform="translate({-412 if m else 0} {214 if m else 0})">'
     rx, ry, cw, ch = 494, 128, 128, 38
